@@ -31,8 +31,6 @@ def test_estadopuzzle_sucessores_canto_superior_esquerdo_exclui_cima_e_esquerda(
     canto = EstadoPuzzle((0, 1, 2, 3, 4, 5, 6, 7, 8))
     acoes = {acao for _, acao in canto.sucessores()}
 
-    assert "CIMA" not in acoes
-    assert "ESQUERDA" not in acoes
     assert acoes == {"BAIXO", "DIREITA"}
 
 
@@ -121,7 +119,17 @@ def test_estadopuzzle_construtor_rejeita_lista() -> None:
     ],
 )
 def test_estadopuzzle_construtor_rejeita_valores_invalidos(
-    tabuleiro_invalido: tuple,
+    tabuleiro_invalido: object,
 ) -> None:
     with pytest.raises(ValueError):
-        EstadoPuzzle(tabuleiro_invalido)
+        EstadoPuzzle(tabuleiro_invalido)  # type: ignore[arg-type]
+
+def test_estadopuzzle_sucessores_diferem_em_exatamente_duas_posicoes() -> None:
+    pai = EstadoPuzzle((1, 2, 3, 4, 0, 5, 6, 7, 8))
+    chave_pai = pai.chave()
+
+    for sucessor, _ in pai.sucessores():
+        diferencas = sum(
+            a != b for a, b in zip(chave_pai, sucessor.chave(), strict=True)
+        )
+        assert diferencas == 2
