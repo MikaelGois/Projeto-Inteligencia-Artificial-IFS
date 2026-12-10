@@ -54,7 +54,7 @@ Algoritmos de Busca (Busca Cega e Heurística).
 Ver `docs/diagrama-classes.puml`. Abstrações principais:
 
 - `Estado`: interface do domínio (`sucessores`, `eh_objetivo`, `chave`).
-- `EstadoPuzzle8`: implementação concreta do tabuleiro.
+- `EstadoPuzzle`: implementação concreta do tabuleiro.
 - `ProblemaBusca`: estado inicial, objetivo e custo de passo.
 - `No`: estado, pai, ação e custo acumulado `g`.
 - `Fronteira`: interface da estrutura de exploração, com implementações fila, pilha e

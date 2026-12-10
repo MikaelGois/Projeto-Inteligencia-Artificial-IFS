@@ -3,18 +3,16 @@ skinparam classAttributeIconSize 0
 hide circle
 
 abstract class Estado {
-  + sucessores() : list[tuple[Estado, str]]
+  + sucessores() : Sequence[tuple[Estado, str]]
   + eh_objetivo() : bool
-  + chave() : tuple
+  + chave() : Hashable
 }
 
-class EstadoPuzzle8 {
-  - tabuleiro : tuple[int, ...]
-  - posicao_vazio : int
-  + sucessores() : list[tuple[EstadoPuzzle8, str]]
+class EstadoPuzzle {
+  - _tabuleiro : tuple[int, ...]
+  + sucessores() : Sequence[tuple[EstadoPuzzle, str]]
   + eh_objetivo() : bool
-  + chave() : tuple
-  + movimento_valido(direcao) : bool
+  + chave() : tuple[int, ...]
 }
 
 class ProblemaBusca {
@@ -76,7 +74,7 @@ class ResultadoBusca {
   + tempo : float
 }
 
-Estado <|-- EstadoPuzzle8
+Estado <|-- EstadoPuzzle
 Fronteira <|-- FronteiraFila
 Fronteira <|-- FronteiraPilha
 Fronteira <|-- FronteiraPrioridade

@@ -1,6 +1,9 @@
 from __future__ import annotations
 
-class EstadoPuzzle:
+from busca.dominio.estado import Estado
+
+
+class EstadoPuzzle(Estado):
     # 1. Constante do objetivo: 0 = vazio, leitura esquerda -> direita, cima -> baixo
     OBJETIVO: tuple[int, ...] = (1, 2, 3, 4, 5, 6, 7, 8, 0)
 

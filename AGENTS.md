@@ -85,6 +85,18 @@ sobrepõe a qualquer pedido de velocidade ou prazo.
 - Nunca apagar arquivos do usuário sem pedir.
 - Manter o README atualizado ao fim de cada sprint.
 
+## Débitos técnicos (corrigir até a entrega final)
+
+Adiados de propósito para não travar o protótipo:
+
+- `puzzle.py:22`: linha do `__init__` com 112 colunas.
+- `puzzle.py:51` e `tests/test_puzzle.py:27`: espaço no fim da linha.
+- `puzzle.py`: comentários numerados (`# 1.` … `# 6.`) devem virar docstrings.
+- `puzzle.py`: vírgula final ausente no último item de `_MOVIMENTOS`.
+- `tests/test_puzzle.py`: uma linha em branco antes do último teste; PEP 8 pede duas.
+- `puzzle.py`: `__repr__` multi-linha atrapalha dentro de listas; separar em
+  `__repr__` compacto + `desenhar()`.
+
 ## Definição de pronto (por sprint)
 
 - O código roda sem erro, os testes passam, o README explica o que foi entregue e o

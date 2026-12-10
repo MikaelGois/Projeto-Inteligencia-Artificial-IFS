@@ -1,7 +1,30 @@
 import pytest
 
+from busca.dominio.estado import Estado
 from busca.dominio.puzzle import EstadoPuzzle
 
+
+def test_estado_abstrato_nao_pode_ser_instanciado() -> None:
+    with pytest.raises(TypeError):
+        Estado()  # type: ignore[abstract]
+
+
+def test_estado_subclasse_incompleta_nao_pode_ser_instanciada() -> None:
+    class EstadoIncompleto(Estado):
+        def chave(self) -> tuple[int, ...]:
+            return ()
+
+        def eh_objetivo(self) -> bool:
+            return False
+
+    with pytest.raises(TypeError):
+        EstadoIncompleto()  # type: ignore[abstract]
+
+
+def test_estadopuzzle_herda_de_estado() -> None:
+    estado = EstadoPuzzle(EstadoPuzzle.OBJETIVO)
+    assert isinstance(estado, Estado)
+    
 
 def test_estadopuzzle_sucessores_quantidade_canto_borda_centro() -> None:
     canto = EstadoPuzzle((0, 1, 2, 3, 4, 5, 6, 7, 8))
