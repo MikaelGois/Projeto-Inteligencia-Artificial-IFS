@@ -1,0 +1,96 @@
+@startuml
+skinparam classAttributeIconSize 0
+hide circle
+
+abstract class Estado {
+  + sucessores() : list[tuple[Estado, str]]
+  + eh_objetivo() : bool
+  + chave() : tuple
+}
+
+class EstadoPuzzle8 {
+  - tabuleiro : tuple[int, ...]
+  - posicao_vazio : int
+  + sucessores() : list[tuple[EstadoPuzzle8, str]]
+  + eh_objetivo() : bool
+  + chave() : tuple
+  + movimento_valido(direcao) : bool
+}
+
+class ProblemaBusca {
+  + inicial : Estado
+  + objetivo : Estado
+  + custo_passo : int
+}
+
+class No {
+  + estado : Estado
+  + pai : No
+  + acao : str
+  + g : int
+  + caminho() : list[Estado]
+}
+
+abstract class Fronteira {
+  + inserir(no : No)
+  + remover() : No
+  + vazia() : bool
+  + tamanho() : int
+}
+
+class FronteiraFila
+class FronteiraPilha
+class FronteiraPrioridade {
+  - heap
+  - contador
+}
+
+abstract class MotorBusca {
+  # fronteira : Fronteira
+  + buscar(problema) : ResultadoBusca
+  # prioridade(no) : float
+  # expandir(no) : list[No]
+}
+
+class BuscaLargura
+class BuscaProfundidade
+class BuscaCustoUniforme
+class BuscaAEstrela {
+  - heuristica : Heuristica
+  # prioridade(no) : float
+}
+
+abstract class Heuristica {
+  + h(estado : Estado) : int
+}
+
+class PecasForaDoLugar
+class DistanciaManhattan
+
+class ResultadoBusca {
+  + caminho : list[Estado]
+  + custo : int
+  + nos_expandidos : int
+  + nos_gerados : int
+  + fronteira_maxima : int
+  + tempo : float
+}
+
+Estado <|-- EstadoPuzzle8
+Fronteira <|-- FronteiraFila
+Fronteira <|-- FronteiraPilha
+Fronteira <|-- FronteiraPrioridade
+MotorBusca <|-- BuscaLargura
+MotorBusca <|-- BuscaProfundidade
+MotorBusca <|-- BuscaCustoUniforme
+MotorBusca <|-- BuscaAEstrela
+Heuristica <|-- PecasForaDoLugar
+Heuristica <|-- DistanciaManhattan
+
+ProblemaBusca o-- Estado
+No o-- Estado
+Fronteira o-- No
+MotorBusca o-- Fronteira
+MotorBusca ..> ResultadoBusca : cria
+BuscaAEstrela o-- Heuristica
+@enduml
