@@ -72,7 +72,6 @@ sobrepõe a qualquer pedido de velocidade ou prazo.
 - Trabalho novo sai de `main` em branch `feat/<assunto>`, `test/<assunto>` ou
   `docs/<assunto>`.
 - Push da branch e PR para `main`, revisada pelo outro integrante antes do merge.
-- A revisão precisa ter ao menos uma pergunta ou sugestão concreta; "LGTM" não conta.
 - Merge com squash, título no imperativo e branch apagada depois.
 - Nenhuma PR aberta no dia da entrega: merge antes de criar a tag.
 
