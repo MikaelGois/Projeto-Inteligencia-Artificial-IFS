@@ -35,6 +35,17 @@ sobrepõe a qualquer pedido de velocidade ou prazo.
   `sucessores`, `eh_objetivo`).
 - Não adicionar dependências sem justificar no README.
 
+## Convenções do domínio
+
+- `EstadoPuzzle` é imutável: o tabuleiro é uma `tuple` e nunca muda depois de criado.
+- Igualdade e hash são definidos pelo tabuleiro (`__eq__`/`__hash__`). Dois estados com
+  o mesmo tabuleiro são iguais e podem ir direto em `set`/`dict`.
+- `chave()` devolve a `tuple` do tabuleiro e é o que a busca usa em `visitados` e em
+  `dict` de custos. Nunca guarde objeto `No` em `visitados`, só a chave.
+- Ação é uma string em maiúsculas (`"CIMA"`, `"BAIXO"`, `"ESQUERDA"`, `"DIREITA"`),
+  usada no caminho e nos prints.
+- Quem mudar uma dessas convenções atualiza esta seção no mesmo commit.
+
 ## Testes
 
 - Framework: `pytest`. Todo método público novo precisa de teste.
@@ -43,6 +54,17 @@ sobrepõe a qualquer pedido de velocidade ou prazo.
   solubilidade, admissibilidade das heurísticas, custo do caminho e a equivalência
   `A*(h=0)` com custo uniforme.
 - Nenhum commit deve deixar a suíte quebrada.
+
+## Divisão do trabalho
+
+- **Mikael**: `src/busca/dominio/` (estado, problema, nó, solubilidade) e
+  `src/busca/heuristicas/`.
+- **Ricardo**: `src/busca/algoritmos/` (fronteiras, motor e as quatro buscas) e
+  `src/busca/app/benchmark.py`.
+- Revisão cruzada obrigatória antes do merge: Mikael revisa os algoritmos, Ricardo
+  revisa o domínio. Os dois precisam saber explicar todo o código na apresentação.
+- Fora de escopo nesta entrega: conflito linear, busca bidirecional, IDA*, interface
+  gráfica.
 
 ## Processo
 

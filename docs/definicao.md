@@ -47,6 +47,7 @@ Algoritmos de Busca (Busca Cega e Heurística).
 - Interface gráfica (apenas CLI e logs).
 - Aprendizado de máquina ou qualquer técnica além de busca.
 - Uso de bibliotecas prontas de busca ou de grafos.
+- Algoritmos fora do escopo desta entrega: conflito linear, busca bidirecional e IDA*.
 
 ## 5. Organização do código (UML)
 
@@ -75,3 +76,13 @@ Ver `docs/diagrama-classes.puml`. Abstrações principais:
 - BFS e custo uniforme podem consumir muita memória em instâncias difíceis.
 - A* com heurística fraca se aproxima do custo uniforme.
 - Tempo de execução cresce rápido com a distância da solução.
+
+## 8. Divisão de responsabilidades
+
+- **Mikael**: `src/busca/dominio/` (estado, problema, nó, solubilidade) e
+  `src/busca/heuristicas/`.
+- **Ricardo**: `src/busca/algoritmos/` (fronteiras, motor e as quatro buscas) e
+  `src/busca/app/benchmark.py`.
+- Revisão cruzada obrigatória antes de cada merge: quem escreveu o domínio revisa os
+  algoritmos e vice-versa. Se um dos dois não consegue explicar um arquivo, ele não
+  está pronto.

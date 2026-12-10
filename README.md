@@ -78,8 +78,8 @@ pytest
 
 ## Equipe
 
-- Nome 1
-- Nome 2
+- Mikael
+- Ricardo
 
 ## Referências
 
