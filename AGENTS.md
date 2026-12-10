@@ -12,7 +12,7 @@ Trabalho em dupla, repositório público no GitHub, avaliação incremental por 
 O professor proíbe que IA gere o núcleo do algoritmo de IA. Esta é a regra que se
 sobrepõe a qualquer pedido de velocidade ou prazo.
 
-- **PROIBIDO**: gerar, completar ou corrigir código de `Estado`, `EstadoPuzzle8`,
+- **PROIBIDO**: gerar, completar ou corrigir código de `Estado`, `EstadoPuzzle`,
   `ProblemaBusca`, `No`, `Fronteira` (fila/pilha/prioridade), `MotorBusca`, das buscas
   (largura, profundidade, custo uniforme, A*), das heurísticas e de qualquer cálculo de
   `g(n)`, `h(n)` ou `f(n)`.
@@ -65,6 +65,16 @@ sobrepõe a qualquer pedido de velocidade ou prazo.
   revisa o domínio. Os dois precisam saber explicar todo o código na apresentação.
 - Fora de escopo nesta entrega: conflito linear, busca bidirecional, IDA*, interface
   gráfica.
+
+## Fluxo de branches e revisão
+
+- `main` é o entregável e deve estar sempre verde.
+- Trabalho novo sai de `main` em branch `feat/<assunto>`, `test/<assunto>` ou
+  `docs/<assunto>`.
+- Push da branch e PR para `main`, revisada pelo outro integrante antes do merge.
+- A revisão precisa ter ao menos uma pergunta ou sugestão concreta; "LGTM" não conta.
+- Merge com squash, título no imperativo e branch apagada depois.
+- Nenhuma PR aberta no dia da entrega: merge antes de criar a tag.
 
 ## Processo
 
