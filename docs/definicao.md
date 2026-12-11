@@ -51,10 +51,12 @@ Algoritmos de Busca (Busca Cega e Heurística).
 
 ## 5. Organização do código (UML)
 
-Ver `docs/diagrama-classes.puml`. Abstrações principais:
+![Diagrama de classes](diagrama-classes.png){width=100%}
+
+Abstrações principais:
 
 - `Estado`: interface do domínio (`sucessores`, `eh_objetivo`, `chave`).
-- `EstadoPuzzle8`: implementação concreta do tabuleiro.
+- `EstadoPuzzle`: implementação concreta do tabuleiro.
 - `ProblemaBusca`: estado inicial, objetivo e custo de passo.
 - `No`: estado, pai, ação e custo acumulado `g`.
 - `Fronteira`: interface da estrutura de exploração, com implementações fila, pilha e
@@ -83,6 +85,4 @@ Ver `docs/diagrama-classes.puml`. Abstrações principais:
   `src/busca/heuristicas/`.
 - **Ricardo**: `src/busca/algoritmos/` (fronteiras, motor e as quatro buscas) e
   `src/busca/app/benchmark.py`.
-- Revisão cruzada obrigatória antes de cada merge: quem escreveu o domínio revisa os
-  algoritmos e vice-versa. Se um dos dois não consegue explicar um arquivo, ele não
-  está pronto.
+- Revisão cruzada: Mikael revisa `algoritmos/`, Ricardo revisa `dominio/`.
